@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила - Voidfall</title>
+    <link rel="icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ИНТЕРАКТИВНЫЙ ФОН -->
+    <canvas id="interactive-bg"></canvas>
+
+    <!-- КОНТЕЙНЕР ДЛЯ ВСЕГО КОНТЕНТА -->
+    <div class="content-wrapper scrollable">
+        <header class="site-header visible">
+        <div class="container">
+            <div class="logo gradient-main">VOIDFALL</div>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="rules.html" class="active">Правила</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="visible">
+        <section class="content-section is-visible">
+            <div class="container">
+                <h2 class="section-title gradient-main">Правила сервера Voidfall</h2>
+                <p class="section-text">
+                    Подавая заявку на сервер, вы автоматически соглашаетесь с данными правилами.<br>
+                    <strong>Незнание правил не освобождает от ответственности.</strong>
+                </p>
+
+                <!-- АККОРДЕОН С ПРАВИЛАМИ -->
+                <div class="accordion">
+                    <!-- Категория 1: Общение -->
+                    <div class="accordion-item">
+                        <button class="accordion-button">1. Правила общения</button>
+                        <div class="accordion-content">
+                            <div class="rule-item">
+                                <div class="rule-text"><p>1.1 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> чрезмерное использование нецензурной лексики (матов).</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Мут от 1 до 7 дней.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>1.2 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> использование слов, запрещенных на платформе Twitch (N-words и их производные).</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Мут на 14 дней.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>1.3 <span class="gradient-forbidden">ЗАПРЕЩЕНЫ</span> прямые угрозы, оскорбления игроков и их родственников.</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Мут от 14 до 30 дней.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>1.4 <span class="gradient-forbidden">ЗАПРЕЩЕНЫ</span> деанонимизация (докс), угрозы расправы в реальной жизни (сват), публикация личных данных или переписок.</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Перманентный бан.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>1.5 <span class="gradient-forbidden">ЗАПРЕЩЕНЫ</span> любые разговоры и дебаты на политические темы.</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Мут на 60 дней.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Категория 2: Строительство -->
+                    <div class="accordion-item">
+                        <button class="accordion-button">2. Правила строительства</button>
+                        <div class="accordion-content">
+                            <div class="rule-item">
+                                <div class="rule-text"><p>2.1 <span class="gradient-forbidden">ЗАПРЕЩЕНЫ</span> постройки, нарушающие законодательство РФ (экстремистские символы и т.п.).</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Снос постройки и бан на 3 дня.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>2.2 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> строительство флагов любых реальных стран, городов и прочих политических образований.</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Снос постройки и бан на 5 дней.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>2.3 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> оставлять за собой следы терраформинга (столбы 1x1, не срубленные до конца деревья).</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Предупреждение, при игнорировании — бан на 1 день.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>2.4 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> строительство механизмов, создающих избыточную нагрузку на сервер (лаг-машины).</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Снос механизма и бан от 1 до 7 дней.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Категория 3: Сюжет -->
+                    <div class="accordion-item">
+                        <button class="accordion-button">3. Правила сюжета</button>
+                        <div class="accordion-content">
+                            <div class="rule-item">
+                                <div class="rule-text"><p>3.1 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> мешать проведению сюжетных мероприятий (ивентов).</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Временный бан на усмотрение администрации.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>3.2 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> использовать информацию, полученную вне игры (OOC), для получения игрового преимущества (Metagaming).</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Предупреждение или временный бан.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Категория 4: Контент-мейкеры -->
+                    <div class="accordion-item">
+                        <button class="accordion-button">4. Правила для создателей контента</button>
+                        <div class="accordion-content">
+                            <div class="rule-item">
+                                <div class="rule-text"><p>4.1 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> публиковать контент, намеренно выставляющий сервер в негативном свете или содержащий дезинформацию.</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Бан на сервере и в медиа-ресурсах.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Категория 5: Геймплей -->
+                    <div class="accordion-item">
+                        <button class="accordion-button">5. Поведение на сервере (Игровой процесс)</button>
+                        <div class="accordion-content">
+                            <div class="rule-item">
+                                <div class="rule-text"><p>5.1 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> бессмысленное уничтожение чужих построек (грифинг). <br><small>Примечание: Тактическое разрушение (взлом сундука, пролом стены для доступа к ресурсам) грифингом не является.</small></p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Бан от 7 до 30 дней.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>5.2 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> использование читов, багов, дюпов и любого стороннего ПО, дающего нечестное преимущество.</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Перманентный бан.</div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>5.3 <span class="gradient-forbidden">ЗАПРЕЩЕНО</span> целенаправленное преследование и многократное убийство одного и того же игрока без причины (кемпинг).</p></div>
+                                <div class="rule-punishment"><strong>Наказание:</strong> Предупреждение или бан на 1-3 дня.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Категория 6: Администрация -->
+                    <div class="accordion-item">
+                        <button class="accordion-button">6. Полномочия администрации</button>
+                        <div class="accordion-content">
+                            <div class="rule-item">
+                                <div class="rule-text"><p>6.1 Администратор имеет право выдать наказание, не указанное в правилах, если действия игрока вредят серверу.</p></div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>6.2 Решение администрации является окончательным и может быть оспорено только в конструктивном диалоге в личных сообщениях.</p></div>
+                            </div>
+                            <div class="rule-item">
+                                <div class="rule-text"><p>6.3 Администрация не обязана возвращать ресурсы, утерянные в результате честного PVP, рейдов или по вине игрока.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <footer class="site-footer visible">
+            <div class="container">
+                <p>&copy; 2025 Voidfall. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="main.js"></script>
+
+</body>
+</html>

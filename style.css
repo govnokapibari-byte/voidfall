@@ -1,0 +1,472 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    background-color: #000;
+}
+
+body {
+    height: 100%;
+    overflow: hidden; /* Запрещаем скролл на самом body */
+    font-family: 'Oswald', sans-serif;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+#interactive-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background-color: #000;
+}
+
+/* --- НОВЫЙ КОНТЕЙНЕР-СКРОЛЛЕР --- */
+.content-wrapper {
+    height: 100%;
+    overflow-y: hidden; /* Изначально скролл отключен */
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-wrapper.scrollable {
+    overflow-y: auto; /* Включаем скролл после splash screen */
+}
+
+/* --- Классы градиентов --- */
+.gradient-main {
+    background-image: linear-gradient(to right, #894DFF, #654FF8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* --- Стили для Splash Screen С КРУТЯЩИМСЯ ГРАДИЕНТОМ --- */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+    
+    /* ↓↓↓ СТАТИЧНЫЙ ГРАДИЕНТ ПО ЦЕНТРУ ↓↓↓ */
+    background: radial-gradient(circle at center, #1a1a2a 0%, #0a0a14 30%, #000000 70%);
+    background-position: center;
+}
+
+#splash-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* --- Стили заголовка splash screen --- */
+.splash-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 7rem;
+    font-weight: 700;
+    letter-spacing: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.splash-title .letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px);
+    background-image: linear-gradient(to right, #894DFF, #654FF8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.highlight {
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150px;
+    height: 100%;
+    background: linear-gradient(to right, 
+        rgba(255, 255, 255, 0) 0%, 
+        rgba(255, 255, 255, 0.5) 50%, 
+        rgba(255, 255, 255, 0) 100%
+    );
+    filter: blur(5px);
+    transform: skewX(-20deg);
+}
+
+/* --- Кнопка splash screen --- */
+.splash-button {
+    margin-top: 40px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background-color: transparent;
+    color: #00aaff;
+    border: 2px solid #00aaff;
+    border-radius: 5px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: background-color 0.3s, color 0.3s;
+    font-family: 'Oswald', sans-serif;
+}
+
+.splash-button:hover {
+    background-color: #00aaff;
+    color: #000;
+}
+
+/* --- Основной контент (анимация появления) --- */
+#main-content, .site-header, .site-footer {
+    opacity: 0;
+    transition: opacity 1s 0.5s;
+}
+
+#main-content.visible, .site-header.visible, .site-footer.visible {
+    opacity: 1;
+}
+
+/* --- Общие стили --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    color: #00aaff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #4dc3ff;
+}
+
+h1, h2, h3, .logo, .section-title, .splash-title, .accordion-button {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+}
+
+/* --- Header --- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 0;
+    z-index: 50;
+    background: rgba(10, 10, 20, 0.5);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+nav a {
+    color: #ccc;
+    margin-left: 30px;
+    font-size: 1.1rem;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+nav a.active {
+    color: white;
+}
+
+nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, #894DFF, #654FF8);
+}
+
+/* --- Основной контент --- */
+#main-content {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    flex-grow: 1;
+}
+
+.content-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.section-text {
+    max-width: 70ch;
+    margin: 0 auto 40px auto;
+    font-size: 1.1rem;
+    color: #aab;
+}
+
+/* --- Особенности --- */
+.features-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.feature-card {
+    background: rgba(20, 20, 40, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 30px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+    flex-basis: 300px;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* --- Путь в пустоту --- */
+.steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    text-align: left;
+}
+
+.step-card {
+    display: flex;
+    align-items: center;
+    background: rgba(20, 20, 40, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.step-number {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-right: 30px;
+}
+
+.step-content h3 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.step-content code {
+    background: #000;
+    padding: 3px 8px;
+    border-radius: 5px;
+    color: #4dc3ff;
+}
+
+/* --- Финальный призыв --- */
+.final-cta {
+    background: rgba(10, 10, 20, 0.5);
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(to right, #894DFF, #654FF8);
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 25px rgba(137, 77, 255, 0.5);
+    animation: pulse 2.5s infinite ease-in-out;
+}
+
+.cta-button:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(137, 77, 255, 0.7);
+    animation-play-state: paused;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 25px rgba(137, 77, 255, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(101, 79, 248, 0.8); }
+    100% { box-shadow: 0 0 25px rgba(137, 77, 255, 0.5); }
+}
+
+/* --- Footer --- */
+.site-footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: #05050a;
+    margin-top: auto;
+}
+
+/* --- Стилизация скроллбара --- */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #654FF8 #1a1a2a;
+}
+
+.content-wrapper::-webkit-scrollbar {
+    width: 12px;
+}
+
+.content-wrapper::-webkit-scrollbar-track {
+    background: #1a1a2a;
+}
+
+.content-wrapper::-webkit-scrollbar-thumb {
+    background-color: #654FF8;
+    border-radius: 20px;
+    border: 3px solid #1a1a2a;
+}
+
+.content-wrapper::-webkit-scrollbar-thumb:hover {
+    background-color: #894DFF;
+}
+
+/* --- Анимации при скролле --- */
+.content-section > .container > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.content-section.is-visible > .container > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.content-section.is-visible > .container > *:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.content-section.is-visible > .container > *:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+.content-section.is-visible > .container > *:nth-child(4) {
+    transition-delay: 0.3s;
+}
+
+/* --- Стили для страницы правил --- */
+.accordion {
+    max-width: 900px;
+    margin: 40px auto 0 auto;
+    text-align: left;
+}
+
+.accordion-item {
+    background: rgba(20, 20, 40, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.accordion-button {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-button::after {
+    content: '▼';
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.accordion-button.active::after {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: rgba(15, 15, 30, 0.3); /* Добавляем фон для видимости */
+}
+
+/* Явно указываем высоту для открытого состояния */
+.accordion-button.active + .accordion-content {
+    max-height: 1000px; /* Достаточно большое значение */
+}
+
+.rule-item {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.rule-text {
+    flex-grow: 1;
+}
+
+.rule-punishment {
+    flex-shrink: 0;
+    width: 200px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    border-left: 3px solid #FF4D4D;
+    font-size: 0.9rem;
+}
+
+.rule-punishment strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.gradient-forbidden {
+    background-image: linear-gradient(to right, #FF4D4D, #FF6B6B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: bold;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voidfall</title>
+    <link rel="icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+
+    <!-- ИНТЕРАКТИВНЫЙ ФОН ТЕПЕРЬ ЛЕЖИТ В КОРНЕ -->
+    <canvas id="interactive-bg"></canvas>
+
+    <!-- ЭКРАН ЗАГРУЗКИ -->
+    <div id="splash-screen">
+        <h1 class="splash-title" data-text="VOIDFALL">
+            <span class="letter">V</span><span class="letter">O</span><span class="letter">I</span><span class="letter">D</span><span class="letter">F</span><span class="letter">A</span><span class="letter">L</span><span class="letter">L</span>
+        </h1>
+        <button class="splash-button">[ ВОЙТИ В ПУСТОТУ ]</button>
+    </div>
+
+    <!-- ↓↓↓ НОВЫЙ КОНТЕЙНЕР ДЛЯ ВСЕГО КОНТЕНТА ↓↓↓ -->
+    <div class="content-wrapper">
+        <header class="site-header">
+            <div class="container">
+                <div class="logo gradient-main">VOIDFALL</div>
+                <nav>
+                    <a href="index.html" class="active">Главная</a>
+                    <a href="rules.html">Правила</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <section class="content-section">
+                <div class="container">
+                    <h2 class="section-title gradient-main">Что такое Voidfall?</h2>
+                    <p class="section-text">
+                        Это не просто сервер. Это полу-ванильный мир, построенный на доверии, свободе и историях, которые создают сами игроки. Здесь нет приватов и админок за донат. Только твой скилл, твое сообщество и Пустота, которая наблюдает за каждым твоим шагом.
+                    </p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <h2 class="section-title gradient-main">Ключевые особенности</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h3 class="gradient-main">Мир без границ. И без вайпов.</h3>
+                            <p>Свобода, которая не обнулится через полгода. Твои постройки и история останутся навсегда.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3 class="gradient-main">Жестокая справедливость.</h3>
+                            <p>Никаких "безопасных зон" и донатных мечей. Только твой скилл и хитрость решают исход битвы.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3 class="gradient-main">Сюжетные события.</h3>
+                            <p>Мир Voidfall живёт. Участвуй в глобальных ивентах, влияй на историю сервера и открывай новые тайны.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3 class="gradient-main">Никакого Pay-to-Win.</h3>
+                            <p>Здесь нельзя купить админку или креатив. Единственная привилегия — возможность помогать серверу.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <h2 class="section-title gradient-main">Твой путь в Пустоту</h2>
+                    <div class="steps-container">
+                        <div class="step-card">
+                            <div class="step-number gradient-main">01</div>
+                            <div class="step-content">
+                                <h3>Изучи законы Пустоты</h3>
+                                <p>Прочитай <a href="rules.html">правила сервера</a>, чтобы понять, как выжить в этом безжалостном мире.</p>
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number gradient-main">02</div>
+                            <div class="step-content">
+                                <h3>Присоединись к сообществу</h3>
+                                <p>Войди на наш <a href="https://discord.gg/ptdn3DQsJJ" target="_blank">Discord сервер</a> или в <a href="https://t.me/VoidFall_SMP" target="_blank">Telegram канал</a>.</p>
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number gradient-main">03</div>
+                            <div class="step-content">
+                                <h3>Сделай первый шаг</h3>
+                                <p>Подключись к серверу <code>voidfall.dreamkit.pro</code> и начни свою легенду в Пустоте.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="content-section final-cta">
+                <div class="container">
+                    <h2 class="section-title gradient-main">Готов сделать шаг в Пустоту?</h2>
+                    <p class="section-text">Наше сообщество ждёт тебя в Discord. Там ты сможешь подать заявку и начать свою историю.</p>
+                    <a href="https://discord.gg/ptdn3DQsJJ" target="_blank" class="cta-button">ПРИСОЕДИНИТЬСЯ К DISCORD</a>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; 2025 Voidfall. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
